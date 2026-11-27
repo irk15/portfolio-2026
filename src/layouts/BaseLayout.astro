@@ -1,0 +1,141 @@
+---
+import '@/styles/tokens.css';
+import '@/styles/global.css';
+import Header from '@/components/Header.astro';
+import CommandMenu from '@/components/CommandMenu.astro';
+import ContactFooter from '@/components/ContactFooter.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+}
+
+const base = import.meta.env.BASE_URL;
+const {
+  title = 'Rohit Kumar — Design, Compiled | Portfolio 2026',
+  description = 'Rohit Kumar — Multidisciplinary designer who codes in Toronto. 9 years across brand identity, packaging, UX case studies, web, motion, AI video ads, and interactive 3D.',
+  ogImage = `${base}og-image.png`,
+} = Astro.props;
+
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <meta name="theme-color" content="#0a0a0b" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={new URL(ogImage, Astro.site).toString()} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap"
+      />
+    </noscript>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="grain-overlay" aria-hidden="true"></div>
+
+    <div class="custom-cursor" data-custom-cursor aria-hidden="true">
+      <span class="cursor-ring"></span>
+      <span class="cursor-label" data-cursor-label></span>
+    </div>
+
+    <Header />
+    <main id="main-content">
+      <slot />
+    </main>
+    <ContactFooter />
+    <CommandMenu />
+
+    <style>
+      .custom-cursor {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 150;
+        pointer-events: none;
+        opacity: 0;
+        display: none;
+        transform: translate3d(-100px, -100px, 0);
+        transition: opacity 160ms ease;
+      }
+
+      .cursor-ring {
+        display: block;
+        width: 14px;
+        height: 14px;
+        margin: -7px 0 0 -7px;
+        border-radius: 50%;
+        border: 1.5px solid var(--accent);
+        background: rgba(217, 255, 63, 0.14);
+        transition: transform 180ms var(--ease-out-expo);
+      }
+
+      .cursor-label {
+        display: none;
+        margin: -14px 0 0 12px;
+        padding: 0.25rem 0.55rem;
+        border-radius: var(--radius-sm);
+        background: var(--accent);
+        color: var(--accent-ink);
+        font-family: var(--font-mono);
+        font-size: 0.65rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        white-space: nowrap;
+      }
+
+      .custom-cursor[data-mode='label'] .cursor-ring {
+        transform: scale(0.6);
+      }
+
+      .custom-cursor[data-mode='label'] .cursor-label {
+        display: inline-block;
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        .custom-cursor {
+          display: block;
+        }
+      }
+    </style>
+
+    <script>
+      let booted = false;
+      const boot = () => {
+        if (booted) return;
+        booted = true;
+        import('@/scripts/site-interactions').then((m) => m.initSiteInteractions());
+      };
+      ['pointerdown', 'wheel', 'touchstart', 'keydown'].forEach((evt) => {
+        window.addEventListener(evt, boot, { once: true, passive: true });
+      });
+      window.setTimeout(boot, 10000);
+    </script>
+  </body>
+</html>

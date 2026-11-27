@@ -1,0 +1,247 @@
+---
+import { getCollection } from 'astro:content';
+import { labExperiments } from '@/data/lab';
+
+const base = import.meta.env.BASE_URL;
+const works = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+
+const items = [
+  { group: 'Pages', label: 'Home — Hero & Selected Work', meta: '/', href: base, external: false },
+  { group: 'Pages', label: 'Lab — 3D & Code Experiments', meta: '/lab/', href: `${base}lab/`, external: false },
+  { group: 'Pages', label: 'About — Story, Tools & Resume', meta: '/about/', href: `${base}about/`, external: false },
+  ...works.map((w) => ({
+    group: 'Case Studies',
+    label: w.data.title,
+    meta: `${w.data.category} · ${w.data.year}`,
+    href: `${base}work/${w.id}/`,
+    external: false,
+  })),
+  ...labExperiments.slice(0, 6).map((l) => ({
+    group: '3D & Code Live',
+    label: l.title,
+    meta: l.tag,
+    href: l.url,
+    external: true,
+  })),
+];
+---
+
+<dialog class="cmd-dialog" data-cmd-dialog aria-label="Quick navigation command menu">
+  <div class="cmd-shell">
+    <div class="cmd-top">
+      <span class="mono-label">JUMP TO</span>
+      <input
+        type="search"
+        class="cmd-input"
+        placeholder="Search projects, lab experiments, or pages..."
+        aria-label="Filter pages and projects"
+        data-cmd-input
+      />
+      <button type="button" class="cmd-close" data-cmd-close aria-label="Close command menu">ESC</button>
+    </div>
+    <ul class="cmd-list" role="listbox" data-cmd-list>
+      {items.map((item) => (
+        <li data-cmd-item data-search={`${item.group} ${item.label} ${item.meta}`.toLowerCase()}>
+          <a
+            href={item.href}
+            class="cmd-link"
+            target={item.external ? '_blank' : undefined}
+            rel={item.external ? 'noopener noreferrer' : undefined}
+            data-cmd-link
+          >
+            <span class="cmd-group">{item.group}</span>
+            <span class="cmd-label">{item.label}</span>
+            <span class="cmd-meta">{item.meta}{item.external ? ' ↗' : ''}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="cmd-empty mono-label" hidden data-cmd-empty>No matching route or project.</p>
+  </div>
+</dialog>
+
+<style>
+  .cmd-dialog {
+    width: min(640px, calc(100vw - 2rem));
+    padding: 0;
+    margin: min(12vh, 5rem) auto auto;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    background: var(--bg-surface);
+    color: var(--ink-primary);
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.78);
+  }
+
+  .cmd-dialog::backdrop {
+    background: rgba(5, 5, 6, 0.78);
+    backdrop-filter: blur(6px);
+  }
+
+  .cmd-shell {
+    display: flex;
+    flex-direction: column;
+    max-height: 70vh;
+  }
+
+  .cmd-top {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .cmd-input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ink-primary);
+    font-size: var(--text-base);
+    outline: none;
+  }
+
+  .cmd-input::placeholder {
+    color: var(--ink-muted);
+  }
+
+  .cmd-close {
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    background: var(--bg-ground);
+    color: var(--ink-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    padding: 0.25rem 0.5rem;
+    cursor: pointer;
+  }
+
+  .cmd-list {
+    list-style: none;
+    margin: 0;
+    padding: 0.5rem;
+    overflow-y: auto;
+  }
+
+  .cmd-link {
+    display: grid;
+    grid-template-columns: 108px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.65rem 0.75rem;
+    border-radius: var(--radius-sm);
+    transition: background-color var(--dur-fast) ease;
+  }
+
+  .cmd-link:hover,
+  .cmd-link:focus-visible,
+  .cmd-link.is-highlighted {
+    background: var(--bg-elevated);
+    outline: none;
+  }
+
+  .cmd-link:hover .cmd-label,
+  .cmd-link.is-highlighted .cmd-label {
+    color: var(--accent);
+  }
+
+  .cmd-group {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  .cmd-label {
+    font-weight: 600;
+    font-size: var(--text-sm);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .cmd-meta {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    color: var(--ink-secondary);
+  }
+
+  .cmd-empty {
+    padding: 1.5rem 1rem;
+    margin: 0;
+    text-align: center;
+  }
+
+  @media (max-width: 560px) {
+    .cmd-link {
+      grid-template-columns: 1fr;
+      gap: 0.15rem;
+    }
+  }
+</style>
+
+<script>
+  function setupCommandMenu() {
+    const dialog = document.querySelector<HTMLDialogElement>('[data-cmd-dialog]');
+    const input = document.querySelector<HTMLInputElement>('[data-cmd-input]');
+    const closeBtn = document.querySelector<HTMLButtonElement>('[data-cmd-close]');
+    const emptyMsg = document.querySelector<HTMLElement>('[data-cmd-empty]');
+    const items = Array.from(document.querySelectorAll<HTMLLIElement>('[data-cmd-item]'));
+    if (!dialog || !input) return;
+
+    const openMenu = () => {
+      if (!dialog.open) {
+        dialog.showModal();
+        input.value = '';
+        filterItems('');
+        requestAnimationFrame(() => input.focus());
+      }
+    };
+
+    const closeMenu = () => {
+      if (dialog.open) dialog.close();
+    };
+
+    const filterItems = (q: string) => {
+      const needle = q.trim().toLowerCase();
+      let visible = 0;
+      items.forEach((li) => {
+        const hay = li.dataset.search || '';
+        const match = !needle || hay.includes(needle);
+        li.hidden = !match;
+        if (match) visible++;
+      });
+      if (emptyMsg) emptyMsg.hidden = visible > 0;
+    };
+
+    document.querySelectorAll('[data-cmd-open]').forEach((btn) => {
+      btn.addEventListener('click', openMenu);
+    });
+    closeBtn?.addEventListener('click', closeMenu);
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) closeMenu();
+    });
+    input.addEventListener('input', () => filterItems(input.value));
+
+    items.forEach((li) => {
+      li.querySelector('a')?.addEventListener('click', () => closeMenu());
+    });
+
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (dialog.open) closeMenu();
+        else openMenu();
+      }
+    };
+
+    // Avoid duplicate global listener across Astro client-side page swaps
+    const win = window as unknown as { __rkCmdKey?: (e: KeyboardEvent) => void };
+    if (win.__rkCmdKey) window.removeEventListener('keydown', win.__rkCmdKey);
+    win.__rkCmdKey = onKey;
+    window.addEventListener('keydown', onKey);
+  }
+
+  setupCommandMenu();
+</script>

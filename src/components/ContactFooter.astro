@@ -1,0 +1,159 @@
+---
+import { profile } from '@/data/profile';
+const base = import.meta.env.BASE_URL;
+---
+
+<footer id="contact" class="site-footer" aria-labelledby="contact-heading">
+  <div class="container">
+    <div class="contact-block" data-reveal>
+      <span class="mono-label">05 // Initiate Collaboration</span>
+      <h2 id="contact-heading" class="contact-title">
+        Have a brand, product, or 3D world to build?
+        <span class="accent-span">Let’s compile it.</span>
+      </h2>
+      <p class="contact-sub">
+        Toronto-based · Available for product design, brand systems, and creative engineering.
+      </p>
+
+      <div class="contact-actions">
+        <button
+          type="button"
+          class="btn btn-primary"
+          data-copy-email={profile.email}
+          data-magnetic
+        >
+          <span data-copy-label>Copy Email: {profile.email}</span>
+        </button>
+        <a href={`mailto:${profile.email}`} class="btn" data-magnetic>
+          Open Mail App ↗
+        </a>
+        <a href={`${base}Rohit_Kumar_Resume.pdf`} class="btn btn-ghost" target="_blank" rel="noopener noreferrer">
+          Download Resume (PDF) ↗
+        </a>
+      </div>
+      <p class="mono-label copy-status" role="status" aria-live="polite" data-copy-status></p>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-id">
+        <span class="mono-label">© 2026 {profile.name} · {profile.location}</span>
+      </div>
+      <ul class="social-list">
+        {profile.socials.map((s) => (
+          <li>
+            <a href={s.url} target="_blank" rel="noopener noreferrer" class="social-link">
+              <span>{s.label}</span>
+              <span class="mono-label">{s.handle} ↗</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    padding-block: clamp(4rem, 7vw, 6.5rem) 2.5rem;
+    background: var(--bg-ground);
+  }
+
+  .contact-block {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+    padding-bottom: clamp(3rem, 5vw, 4.5rem);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .contact-title {
+    margin: 0;
+    max-width: 18ch;
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 1.25rem + 3vw, 3.75rem);
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+  }
+
+  .accent-span {
+    color: var(--accent);
+    display: block;
+  }
+
+  .contact-sub {
+    margin: 0;
+    color: var(--ink-secondary);
+    font-size: var(--text-base);
+    max-width: 52ch;
+  }
+
+  .contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+
+  .copy-status {
+    min-height: 1.2em;
+    margin: 0;
+    color: var(--accent);
+  }
+
+  .footer-bottom {
+    padding-top: 1.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .social-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 1.75rem;
+  }
+
+  .social-link {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    transition: color var(--dur-fast) ease;
+  }
+
+  .social-link:hover {
+    color: var(--accent);
+  }
+</style>
+
+<script>
+  function setupCopyEmail() {
+    document.querySelectorAll<HTMLButtonElement>('[data-copy-email]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const email = btn.dataset.copyEmail || '';
+        const label = btn.querySelector<HTMLElement>('[data-copy-label]');
+        const status = document.querySelector<HTMLElement>('[data-copy-status]');
+        try {
+          await navigator.clipboard.writeText(email);
+          if (label) label.textContent = `Copied: ${email}`;
+          if (status) status.textContent = `Email address (${email}) copied to clipboard.`;
+        } catch {
+          if (status) status.textContent = `Email: ${email}`;
+        }
+        setTimeout(() => {
+          if (label) label.textContent = `Copy Email: ${email}`;
+        }, 2600);
+      });
+    });
+  }
+
+  setupCopyEmail();
+</script>

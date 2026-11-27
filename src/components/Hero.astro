@@ -1,0 +1,500 @@
+---
+const base = import.meta.env.BASE_URL;
+---
+
+<section class="hero" aria-labelledby="hero-heading">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <div class="hero-kicker">
+        <span class="mono-label">01 // Toronto, CA</span>
+        <span class="kicker-sep" aria-hidden="true">/</span>
+        <span class="mono-label">9 Yrs Experience</span>
+      </div>
+
+      <h1 id="hero-heading" class="hero-title" data-split-heading>
+        <span class="title-name">Rohit Kumar</span>
+        <span class="title-compiled">
+          Design, <span class="accent-word">Compiled.</span>
+        </span>
+      </h1>
+
+      <p class="hero-lead">
+        Multidisciplinary designer who builds with code. Moving between brand identity,
+        packaging, UX systems, motion, AI video ads, and real-time 3D web.
+      </p>
+
+      <div class="hero-actions">
+        <a href={`${base}#work`} class="btn btn-primary" data-magnetic>
+          <span>Explore Selected Work</span>
+          <span aria-hidden="true">↓</span>
+        </a>
+        <a href={`${base}lab/`} class="btn" data-magnetic>
+          <span>Open 3D Lab</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+
+    <div
+      class="hero-stage"
+      data-hero-stage
+      style="--split: 54%;"
+      aria-label="Interactive Design and Code 3D viewport"
+    >
+      <div class="stage-bar stage-bar-top">
+        <span class="stage-badge">
+          <span class="badge-dot" aria-hidden="true"></span>
+          DESIGN ⟷ CODE
+        </span>
+        <div class="stage-presets" role="group" aria-label="Wipe presets">
+          <button type="button" class="preset-btn" data-split-preset="0.88" aria-pressed="false">
+            Design
+          </button>
+          <button type="button" class="preset-btn" data-split-preset="0.54" aria-pressed="true">
+            50/50
+          </button>
+          <button type="button" class="preset-btn" data-split-preset="0.12" aria-pressed="false">
+            Code
+          </button>
+        </div>
+      </div>
+
+      <div class="stage-viewport">
+        <canvas class="hero-canvas" data-hero-canvas aria-hidden="true"></canvas>
+
+        <!-- Crisp static SVG/CSS split fallback when WebGL is unavailable or reduced-motion is on -->
+        <div class="stage-fallback" data-hero-fallback aria-hidden="true">
+          <div class="fallback-pane fallback-design">
+            <svg viewBox="0 0 420 420" class="fallback-svg">
+              <defs>
+                <radialGradient id="monolithShade" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#3a3a45" />
+                  <stop offset="55%" stop-color="#191920" />
+                  <stop offset="100%" stop-color="#0b0b0e" />
+                </radialGradient>
+              </defs>
+              <circle cx="210" cy="210" r="142" fill="none" stroke="#F3EFE7" stroke-opacity="0.22" stroke-width="2" />
+              <polygon
+                points="210,56 324,124 342,248 258,354 140,342 78,224 106,112"
+                fill="url(#monolithShade)"
+                stroke="#D9FF3F"
+                stroke-opacity="0.45"
+                stroke-width="1.5"
+              />
+              <polygon
+                points="210,56 266,188 140,342 152,188"
+                fill="#F3EFE7"
+                fill-opacity="0.06"
+              />
+            </svg>
+          </div>
+          <div class="fallback-pane fallback-code">
+            <svg viewBox="0 0 420 420" class="fallback-svg">
+              <g stroke="#D9FF3F" stroke-opacity="0.72" stroke-width="1.25" fill="none">
+                <circle cx="210" cy="210" r="142" stroke-dasharray="5 5" stroke="#F3EFE7" stroke-opacity="0.45" />
+                <polygon points="210,56 324,124 342,248 258,354 140,342 78,224 106,112" />
+                <line x1="210" y1="56" x2="258" y2="354" />
+                <line x1="106" y1="112" x2="342" y2="248" />
+                <line x1="78" y1="224" x2="324" y2="124" />
+                <line x1="140" y1="342" x2="324" y2="124" />
+              </g>
+              <g fill="#F3EFE7">
+                <circle cx="210" cy="56" r="3" />
+                <circle cx="324" cy="124" r="3" />
+                <circle cx="342" cy="248" r="3" />
+                <circle cx="258" cy="354" r="3" />
+                <circle cx="140" cy="342" r="3" />
+                <circle cx="78" cy="224" r="3" />
+                <circle cx="106" cy="112" r="3" />
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <div class="stage-labels" aria-hidden="true">
+          <span class="side-tag side-design">STUDIO RENDER</span>
+          <span class="side-tag side-code">GLSL WIREFRAME</span>
+        </div>
+
+        <div class="slider-line" data-slider-line aria-hidden="true"></div>
+        <button
+          type="button"
+          class="slider-handle"
+          data-slider-handle
+          role="slider"
+          aria-label="Wipe between Design studio render and Code wireframe"
+          aria-valuemin="4"
+          aria-valuemax="96"
+          aria-valuenow="54"
+        >
+          <span aria-hidden="true">‹ ›</span>
+        </button>
+      </div>
+
+      <div class="stage-bar stage-bar-bottom">
+        <span class="mono-label telemetry" data-hero-telemetry>
+          DESIGN 54% // CODE 46% · DRAG OR USE ← →
+        </span>
+      </div>
+    </div>
+
+    <dl class="hero-disciplines" aria-label="Disciplines">
+      <div>
+        <dt class="mono-label">Brand &amp; Print</dt>
+        <dd>Identity, Packaging, Type</dd>
+      </div>
+      <div>
+        <dt class="mono-label">Product &amp; Motion</dt>
+        <dd>Web, UX Research, AI Video</dd>
+      </div>
+      <div>
+        <dt class="mono-label">Real-Time Code</dt>
+        <dd>Three.js, WebXR, GSAP</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-block: clamp(1.25rem, 3.2vw, 3.5rem) clamp(2.5rem, 5vw, 5rem);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+    align-items: center;
+  }
+
+  .hero-copy {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.05rem;
+  }
+
+  .hero-kicker {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.4rem 0.75rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    background: var(--bg-surface);
+  }
+
+  .kicker-sep {
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+  }
+
+  .hero-title {
+    margin: 0;
+    max-width: 100%;
+    font-family: var(--font-display);
+    font-size: var(--text-hero);
+    font-weight: 800;
+    line-height: 0.96;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+  }
+
+  .title-name,
+  .title-compiled {
+    display: block;
+  }
+
+  .title-compiled {
+    color: var(--ink-secondary);
+  }
+
+  .accent-word {
+    color: var(--accent);
+  }
+
+  .hero-lead {
+    margin: 0;
+    max-width: 52ch;
+    font-size: var(--text-lg);
+    line-height: 1.5;
+    color: var(--ink-secondary);
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .hero-disciplines {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+    gap: 0.9rem 1.25rem;
+    width: 100%;
+    margin: 0.5rem 0 0;
+    padding-top: 1.15rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .hero-disciplines dt {
+    color: var(--ink-muted);
+    margin-bottom: 0.25rem;
+  }
+
+  .hero-disciplines dd {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--ink-primary);
+    font-weight: 500;
+  }
+
+  /* Interactive WebGL Stage */
+  .hero-stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: 380px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    background:
+      radial-gradient(85% 85% at 30% 25%, rgba(217, 255, 63, 0.08), transparent 60%),
+      radial-gradient(70% 70% at 75% 75%, rgba(243, 239, 231, 0.05), transparent 65%),
+      var(--bg-surface);
+    overflow: hidden;
+    user-select: none;
+    touch-action: pan-y;
+    cursor: ew-resize;
+  }
+
+  .stage-viewport {
+    position: relative;
+    flex: 1;
+    min-height: 280px;
+    overflow: hidden;
+  }
+
+  .hero-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 420ms ease;
+  }
+
+  .stage-fallback {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .fallback-pane {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 2.5rem;
+  }
+
+  .fallback-design {
+    clip-path: inset(0 calc(100% - var(--split, 54%)) 0 0);
+  }
+
+  .fallback-code {
+    clip-path: inset(0 0 0 var(--split, 54%));
+    background-image:
+      linear-gradient(to right, rgba(217, 255, 63, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(217, 255, 63, 0.05) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  .fallback-svg {
+    width: min(76%, 320px);
+    height: auto;
+  }
+
+  .stage-bar {
+    position: relative;
+    z-index: 4;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem;
+    padding: 0.55rem 0.75rem;
+  }
+
+  .stage-bar-top {
+    border-bottom: 1px solid var(--border-subtle);
+    background: rgba(10, 10, 11, 0.92);
+  }
+
+  .stage-bar-bottom {
+    border-top: 1px solid var(--border-subtle);
+    background: rgba(10, 10, 11, 0.92);
+  }
+
+  .stage-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    color: var(--ink-primary);
+  }
+
+  .badge-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .stage-presets {
+    display: inline-flex;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+  }
+
+  .preset-btn {
+    border: 0;
+    background: transparent;
+    padding: 0.35rem 0.6rem;
+    min-height: 32px;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-secondary);
+    cursor: pointer;
+    transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease;
+  }
+
+  .preset-btn + .preset-btn {
+    border-left: 1px solid var(--border-subtle);
+  }
+
+  .preset-btn[aria-pressed='true'] {
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-weight: 600;
+  }
+
+  .stage-labels {
+    position: absolute;
+    inset-inline: 0.75rem;
+    top: 0.75rem;
+    z-index: 3;
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    pointer-events: none;
+  }
+
+  .side-tag {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    padding: 0.25rem 0.5rem;
+    border-radius: var(--radius-sm);
+    background: rgba(10, 10, 11, 0.78);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .side-design {
+    color: var(--ink-primary);
+  }
+
+  .side-code {
+    color: var(--accent);
+    border-color: var(--border-accent);
+  }
+
+  .slider-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--split, 54%);
+    width: 1px;
+    background: var(--accent);
+    z-index: 5;
+    pointer-events: none;
+    box-shadow: 0 0 14px rgba(217, 255, 63, 0.5);
+  }
+
+  .slider-handle {
+    position: absolute;
+    top: 50%;
+    left: var(--split, 54%);
+    transform: translate(-50%, -50%);
+    z-index: 6;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1.5px solid var(--accent);
+    background: var(--bg-ground);
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    font-weight: 600;
+    display: grid;
+    place-items: center;
+    cursor: ew-resize;
+    touch-action: none;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+  }
+
+  .telemetry {
+    font-size: 0.6875rem;
+    color: var(--ink-secondary);
+  }
+
+  @media (min-width: 1024px) {
+    .hero-grid {
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      grid-template-rows: auto auto;
+      gap: 1.75rem clamp(2.5rem, 4.5vw, 4.5rem);
+      align-items: center;
+    }
+
+    .hero-copy {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .hero-disciplines {
+      grid-column: 1;
+      grid-row: 2;
+      margin-top: 0;
+    }
+
+    .hero-stage {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      aspect-ratio: auto;
+      min-height: clamp(490px, 64vh, 620px);
+    }
+  }
+</style>
+
+<script>
+  let activeController: { destroy: () => void } | null = null;
+
+  async function initHero() {
+    activeController?.destroy();
+    const stage = document.querySelector<HTMLElement>('[data-hero-stage]');
+    if (!stage) return;
+    const { mountHeroStage } = await import('@/scripts/hero-webgl');
+    activeController = await mountHeroStage(stage);
+  }
+
+  initHero();
+</script>
