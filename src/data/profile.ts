@@ -1,0 +1,36 @@
+export const profile = {
+  name: 'Rohit Kumar',
+  location: 'Toronto, Canada',
+  title: 'Multidisciplinary Designer Who Codes',
+  tagline: 'Design, Compiled.',
+  experienceYears: '9 years',
+  email: 'rohit.socialenza@gmail.com',
+  socials: [
+    { label: 'GitHub', handle: '@irk15', url: 'https://github.com/irk15' },
+    { label: 'LinkedIn', handle: '/in/irk215', url: 'https://www.linkedin.com/in/irk215/' },
+    { label: 'Behance', handle: '/rk215', url: 'https://www.behance.net/rk215' },
+    { label: 'Instagram', handle: '@irk215', url: 'https://www.instagram.com/irk215' },
+  ],
+  story: [
+    'With 9 years of professional experience across design, programming, and coding, my journey has been a fusion of visual craft, systems thinking, and engineering. I started in graphic design—focusing on brand identity and packaging—before expanding into UX research, web development, motion, AI video ads, and real-time 3D web experiences.',
+    'No matter the size of your business—whether a small start-up or a large corporation—I am committed to helping you achieve your website design and branding goals. Every business deserves a unique and memorable online presence, and I am dedicated to making that a reality for you.',
+  ],
+  disciplines: [
+    { area: 'Brand Identity & Packaging', scope: 'Visual systems, packaging, 3D mockups, typography' },
+    { area: 'Web & UX Systems', scope: 'User research, prototypes, responsive production code' },
+    { area: 'Advertising & Motion', scope: 'Explainer reels, campaign ads, AI-assisted video spots' },
+    { area: 'Interactive 3D & WebXR', scope: 'Three.js, WebGL shaders, GSAP choreography, Quest 3' },
+  ],
+  tools: [
+    'TypeScript / JavaScript',
+    'HTML5 / CSS3',
+    'Three.js / WebGL / WebXR',
+    'GSAP / ScrollTrigger',
+    'Astro / Webflow / Framer',
+    'Figma / Adobe XD / Miro',
+    'Illustrator / Photoshop / InDesign',
+    'After Effects / Premiere Pro',
+    'Cinema 4D / Adobe Dimension',
+    'Procreate / Lightroom',
+  ],
+};

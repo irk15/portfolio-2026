@@ -1,0 +1,36 @@
+---
+title: 'Butterlicious — Brand Identity, Packaging & E-Commerce'
+order: 1
+year: '2025'
+category: 'Branding'
+tags: ['Brand Identity', 'Packaging', '3D Design', 'Webflow E-Commerce']
+role: 'Creative Director'
+summary: 'End-to-end brand creation for natural handmade skincare—spanning identity, packaging, 3D product renders, and Webflow storefront.'
+cover: '../../assets/work/butterlicious-cover.png'
+coverAlt: 'Butterlicious natural skincare packaging bottles and identity showcase'
+problem: 'Butterlicious needed a cohesive, ground-up identity and e-commerce presence for its natural, handmade skincare line in Canada—one that felt nourishing, playful, and premium across physical packaging and digital checkout.'
+process: 'Built the visual system around warm buttery tones, soft creams, earthy neutrals, and gentle pastels. Produced 3D product visualizations alongside packaging layouts, then designed and developed the responsive Webflow storefront featuring Cloud Butter, Youthful Oil, African Black Soap, and Body Scrub.'
+outcome: 'Delivered a unified brand identity, packaging system, 3D product imagery, and live e-commerce website that carries a consistent tactile aesthetic from bottle label to checkout.'
+tools: ['Illustrator', 'Photoshop', '3D Visualization', 'Webflow', 'Figma']
+liveUrl: 'https://butterlicious-website.webflow.io/'
+liveLabel: 'Visit Live Storefront'
+gallery:
+  - src: '../../assets/work/butterlicious-2.jpg'
+    alt: 'Butterlicious hero brand showcase and product staging'
+    caption: 'Brand atmosphere & product staging'
+  - src: '../../assets/work/butterlicious-1.png'
+    alt: 'Butterlicious logo and primary packaging mark'
+    caption: 'Identity & label architecture'
+  - src: '../../assets/work/butterlicious-3.png'
+    alt: 'Butterlicious 3D skincare packaging visualization'
+    caption: '3D product visualization'
+  - src: '../../assets/work/butterlicious-4.png'
+    alt: 'Butterlicious color palette and material study'
+    caption: 'Warm buttery & pastel color system'
+  - src: '../../assets/work/butterlicious-5.jpg'
+    alt: 'Butterlicious vertical product photography composition'
+    caption: 'Editorial product framing'
+  - src: '../../assets/work/butterlicious-6.png'
+    alt: 'Butterlicious Webflow e-commerce product card layout'
+    caption: 'E-commerce storefront UI'
+---

@@ -1,0 +1,354 @@
+---
+import { getCollection } from 'astro:content';
+import { Picture } from 'astro:assets';
+
+const base = import.meta.env.BASE_URL;
+const works = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+const categories = ['All', 'Branding', 'Web', 'UX', 'Advertising', 'Motion', '3D & Code'] as const;
+---
+
+<section id="work" class="section-work" aria-labelledby="work-heading">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <div>
+        <span class="mono-label">02 // Selected Archive</span>
+        <h2 id="work-heading" class="section-title">Selected Work</h2>
+      </div>
+      <p class="section-sub">
+        Brand identity, packaging, UX systems, web builds, AI video ads, and interactive 3D worlds.
+      </p>
+    </div>
+
+    <div class="filter-bar" role="group" aria-label="Filter projects by discipline">
+      {categories.map((cat, idx) => {
+        const count =
+          cat === 'All' ? works.length : works.filter((w) => w.data.category === cat).length;
+        return (
+          <button
+            type="button"
+            class="filter-btn"
+            data-filter-btn={cat}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+          >
+            <span>{cat}</span>
+            <span class="filter-count">{String(count).padStart(2, '0')}</span>
+          </button>
+        );
+      })}
+    </div>
+
+    <div class="work-grid" data-work-grid>
+      {works.map((entry, idx) => {
+        const isLead = idx === 0;
+        return (
+          <article
+            class:list={['work-card', { 'is-lead': isLead }]}
+            data-work-card
+            data-category={entry.data.category}
+            data-reveal
+          >
+            <a
+              href={`${base}work/${entry.id}/`}
+              class="work-link"
+              data-cursor-text="CASE STUDY"
+            >
+              <div class="work-media" style={`view-transition-name: work-media-${entry.id};`}>
+                <Picture
+                  src={entry.data.cover}
+                  formats={['avif', 'webp']}
+                  widths={isLead ? [640, 1080, 1440] : [480, 840]}
+                  sizes={isLead ? '(max-width: 767px) 100vw, 100vw' : '(max-width: 767px) 100vw, 50vw'}
+                  alt={entry.data.coverAlt}
+                  class="work-img"
+                  loading={idx < 2 ? 'eager' : 'lazy'}
+                />
+                <span class="work-index mono-label">{String(idx + 1).padStart(2, '0')}</span>
+              </div>
+
+              <div class="work-body">
+                <div class="work-meta">
+                  <span class="work-cat">{entry.data.category}</span>
+                  <span class="mono-label">{entry.data.year}</span>
+                </div>
+                <h3 class="work-title" style={`view-transition-name: work-title-${entry.id};`}>
+                  {entry.data.title}
+                </h3>
+                <p class="work-summary">{entry.data.summary}</p>
+                <div class="work-foot">
+                  <span class="mono-label">{entry.data.role}</span>
+                  <span class="work-cta">Read Case Study →</span>
+                </div>
+              </div>
+            </a>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<style>
+  .section-work {
+    padding-block: var(--section-y);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .section-head {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    align-items: end;
+  }
+
+  .section-title {
+    margin: 0.4rem 0 0;
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+
+  .section-sub {
+    margin: 0;
+    max-width: 44ch;
+    color: var(--ink-secondary);
+    font-size: var(--text-base);
+  }
+
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 2.25rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .filter-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 40px;
+    padding: 0.45rem 0.85rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    background: var(--bg-surface);
+    color: var(--ink-secondary);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition:
+      background-color var(--dur-fast) ease,
+      color var(--dur-fast) ease,
+      border-color var(--dur-fast) ease;
+  }
+
+  .filter-btn:hover {
+    border-color: var(--border-strong);
+    color: var(--ink-primary);
+  }
+
+  .filter-btn[aria-pressed='true'] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+    font-weight: 600;
+  }
+
+  .filter-count {
+    color: var(--ink-muted);
+    font-size: 0.6875rem;
+  }
+
+  .filter-btn[aria-pressed='true'] .filter-count {
+    color: var(--accent-ink);
+  }
+
+  .work-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .work-card {
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    background: var(--bg-surface);
+    overflow: hidden;
+    transition:
+      border-color var(--dur-fast) ease,
+      transform var(--dur-med) var(--ease-out-expo),
+      opacity var(--dur-fast) ease;
+  }
+
+  .work-card.is-filtered-out {
+    display: none;
+  }
+
+  .work-link {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .work-media {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--bg-surface-2);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .work-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 540ms var(--ease-out-expo), filter 380ms ease;
+  }
+
+  .work-index {
+    position: absolute;
+    top: 0.85rem;
+    left: 0.85rem;
+    padding: 0.25rem 0.5rem;
+    background: rgba(10, 10, 11, 0.82);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    color: var(--ink-primary);
+  }
+
+  .work-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.35rem 1.4rem 1.5rem;
+    flex: 1;
+  }
+
+  .work-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .work-cat {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .work-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.75rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+  }
+
+  .work-summary {
+    margin: 0;
+    color: var(--ink-secondary);
+    font-size: var(--text-sm);
+    line-height: 1.55;
+  }
+
+  .work-foot {
+    margin-top: auto;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .work-cta {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-primary);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .work-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-3px);
+    }
+
+    .work-card:hover .work-img {
+      transform: scale(1.045) skewX(-0.6deg);
+      filter: contrast(1.06);
+    }
+
+    .work-card:hover .work-cta {
+      color: var(--accent);
+    }
+  }
+
+  @media (min-width: 768px) {
+    .section-head {
+      grid-template-columns: 1fr auto;
+    }
+
+    .work-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.75rem;
+    }
+
+    .work-card.is-lead {
+      grid-column: 1 / -1;
+    }
+
+    .work-card.is-lead .work-link {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+    }
+
+    .work-card.is-lead .work-media {
+      aspect-ratio: auto;
+      min-height: 360px;
+      border-bottom: 0;
+      border-right: 1px solid var(--border-subtle);
+    }
+
+    .work-card.is-lead .work-body {
+      padding: 2rem;
+      justify-content: center;
+    }
+  }
+</style>
+
+<script>
+  function setupWorkFilters() {
+    const btns = document.querySelectorAll<HTMLButtonElement>('[data-filter-btn]');
+    const cards = document.querySelectorAll<HTMLElement>('[data-work-card]');
+    if (!btns.length || !cards.length) return;
+
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const chosen = btn.dataset.filterBtn || 'All';
+        btns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+
+        cards.forEach((card) => {
+          const match = chosen === 'All' || card.dataset.category === chosen;
+          card.classList.toggle('is-filtered-out', !match);
+          if (match) {
+            card.style.opacity = '1';
+          }
+        });
+      });
+    });
+  }
+
+  setupWorkFilters();
+</script>

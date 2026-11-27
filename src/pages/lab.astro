@@ -1,0 +1,193 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { labExperiments } from '@/data/lab';
+---
+
+<BaseLayout
+  title="3D & Code Lab — Rohit Kumar"
+  description="Live Three.js, WebGL 2, WebXR (Meta Quest 3), and GSAP motion experiments built by Rohit Kumar."
+>
+  <section class="lab-hero container">
+    <span class="mono-label">Lab // Live Coded Archive</span>
+    <h1 class="lab-page-title">Real-Time 3D, WebXR &amp; Motion Code.</h1>
+    <p class="lab-page-lead">
+      Interactive Three.js worlds, WebXR penthouses, physics sandboxes, and GSAP motion studies hosted live on GitHub Pages. Previews stay idle until you click to load them.
+    </p>
+  </section>
+
+  <section class="container lab-catalog" aria-label="Live code experiments">
+    <div class="lab-cards">
+      {labExperiments.map((exp, idx) => (
+        <article class="exp-card" data-reveal>
+          <div class="exp-top">
+            <span class="mono-label">#{String(idx + 1).padStart(2, '0')}</span>
+            <span class="exp-tag">{exp.tag}</span>
+          </div>
+          <h2 class="exp-title">{exp.title}</h2>
+          <p class="exp-summary">{exp.summary}</p>
+          <p class="mono-label exp-stack">{exp.stack}</p>
+
+          <div class="exp-preview-slot" data-preview-slot={exp.id}>
+            <button
+              type="button"
+              class="btn btn-ghost preview-btn"
+              data-load-preview={exp.url}
+              data-preview-title={exp.title}
+            >
+              Load Live Preview ▶
+            </button>
+          </div>
+
+          <div class="exp-actions">
+            <a
+              href={exp.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+              data-cursor-text="OPEN"
+            >
+              Open Full Experience ↗
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .lab-hero {
+    padding-block: clamp(3rem, 5vw, 5rem) clamp(2.5rem, 4vw, 3.5rem);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .lab-page-title {
+    margin: 0.65rem 0 1rem;
+    max-width: 18ch;
+    font-family: var(--font-display);
+    font-size: clamp(2.15rem, 1.3rem + 3.4vw, 4.25rem);
+    font-weight: 800;
+    line-height: 0.98;
+    letter-spacing: -0.025em;
+    text-transform: uppercase;
+  }
+
+  .lab-page-lead {
+    margin: 0;
+    max-width: 60ch;
+    color: var(--ink-secondary);
+    font-size: var(--text-lg);
+  }
+
+  .lab-catalog {
+    padding-block: clamp(2.5rem, 5vw, 4.5rem);
+  }
+
+  .lab-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .exp-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    padding: 1.5rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    background: var(--bg-surface);
+  }
+
+  .exp-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .exp-tag {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .exp-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    font-weight: 700;
+  }
+
+  .exp-summary {
+    margin: 0;
+    color: var(--ink-secondary);
+    font-size: var(--text-sm);
+  }
+
+  .exp-stack {
+    margin: 0;
+    color: var(--ink-muted);
+  }
+
+  .exp-preview-slot {
+    min-height: 54px;
+    border: 1px dashed var(--border-subtle);
+    border-radius: var(--radius-sm);
+    background: var(--bg-ground);
+    display: grid;
+    place-items: center;
+    padding: 0.5rem;
+    overflow: hidden;
+  }
+
+  .exp-preview-slot.is-loaded {
+    padding: 0;
+    border-style: solid;
+    aspect-ratio: 16 / 10;
+  }
+
+  .exp-preview-slot :global(iframe) {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+  }
+
+  .exp-actions {
+    margin-top: auto;
+    padding-top: 0.4rem;
+  }
+
+  @media (min-width: 768px) {
+    .lab-cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>
+
+<script>
+  function setupOnDemandLabPreviews() {
+    document.querySelectorAll<HTMLButtonElement>('[data-load-preview]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const url = btn.dataset.loadPreview;
+        const title = btn.dataset.previewTitle || 'Live 3D Preview';
+        const slot = btn.closest<HTMLElement>('[data-preview-slot]');
+        if (!url || !slot) return;
+
+        const iframe = document.createElement('iframe');
+        iframe.src = url;
+        iframe.title = `${title} live preview`;
+        iframe.loading = 'lazy';
+        iframe.setAttribute('allow', 'xr-spatial-tracking; fullscreen');
+        slot.innerHTML = '';
+        slot.classList.add('is-loaded');
+        slot.appendChild(iframe);
+      });
+    });
+  }
+
+  setupOnDemandLabPreviews();
+</script>

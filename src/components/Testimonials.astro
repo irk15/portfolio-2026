@@ -1,0 +1,134 @@
+---
+import { Picture } from 'astro:assets';
+import { testimonials } from '@/data/testimonials';
+---
+
+<section class="section-testimonials" aria-labelledby="testimonials-heading">
+  <div class="container">
+    <div class="test-head" data-reveal>
+      <span class="mono-label">04 // Endorsements</span>
+      <h2 id="testimonials-heading" class="test-title">People Who Loved My Work</h2>
+    </div>
+
+    <div class="test-grid">
+      {testimonials.map((t) => (
+        <figure class="test-card" data-reveal>
+          <blockquote class="test-quote">“{t.quote}”</blockquote>
+          <figcaption class="test-author">
+            <Picture
+              src={t.avatar}
+              formats={['avif', 'webp']}
+              widths={[96, 160]}
+              sizes="48px"
+              alt={t.name}
+              class="test-avatar"
+              loading="lazy"
+            />
+            <div class="test-meta">
+              <a
+                href={t.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="test-name"
+              >
+                {t.name} ↗
+              </a>
+              <span class="test-role">{t.role}</span>
+            </div>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .section-testimonials {
+    padding-block: var(--section-y);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .test-head {
+    margin-bottom: 2.25rem;
+  }
+
+  .test-title {
+    margin: 0.4rem 0 0;
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    text-transform: uppercase;
+    line-height: 1.05;
+  }
+
+  .test-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .test-card {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.65rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    background: var(--bg-surface);
+  }
+
+  .test-quote {
+    margin: 0;
+    font-size: var(--text-base);
+    line-height: 1.6;
+    color: var(--ink-primary);
+  }
+
+  .test-author {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .test-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid var(--border-strong);
+    flex: none;
+  }
+
+  .test-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .test-name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+
+  .test-name:hover {
+    color: var(--accent);
+  }
+
+  .test-role {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    color: var(--ink-secondary);
+  }
+
+  @media (min-width: 768px) {
+    .test-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

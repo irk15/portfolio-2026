@@ -1,0 +1,46 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout title="404 — Route Not Found | Rohit Kumar">
+  <section class="not-found container">
+    <span class="mono-label">Error // 404</span>
+    <h1 class="nf-title">Route Not Compiled.</h1>
+    <p class="nf-copy">
+      The page you requested does not exist at this coordinate. Return to the index or open the Command Menu (<kbd>⌘K</kbd>).
+    </p>
+    <div class="nf-actions">
+      <a href={base} class="btn btn-primary">Return Home →</a>
+      <a href={`${base}lab/`} class="btn">Visit 3D Lab</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    padding-block: clamp(5rem, 12vw, 9rem);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .nf-title {
+    margin: 0.75rem 0 1rem;
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 1.4rem + 4vw, 5rem);
+    font-weight: 800;
+    line-height: 0.95;
+    text-transform: uppercase;
+  }
+
+  .nf-copy {
+    margin: 0 0 2rem;
+    max-width: 48ch;
+    color: var(--ink-secondary);
+  }
+
+  .nf-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+</style>
